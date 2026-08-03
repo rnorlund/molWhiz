@@ -1,4 +1,4 @@
-<!-- molWhiz — original molecular visualizer (three.js MIT scaffolding; all molecule code original).
+<!-- molWhiz - original molecular visualizer (three.js MIT scaffolding; all molecule code original).
      Dual hidable sidebars (left = functions, right = appearance), like brainWhiz.
      Phase 1+: PDB/SDF/XYZ parse + bond inference, instanced spacefill / ball-&-stick / sticks,
      material styles, colour by element/chain/residue, spin X/Y/Z, click-to-identify, PDB-ID fetch,
@@ -6,7 +6,7 @@
      © 2026 Roger Newman-Norlund. Not for redistribution without a licence. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>molWhiz — molecular visualizer</title>
+<title>molWhiz - molecular visualizer</title>
 <style>
   :root{--bg:#0a0e16;--panel:#121826;--txt:#e6edf7;--muted:#8ea2c0;--acc:#5db0ff;--line:#26314a}
   *{box-sizing:border-box} html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:13px system-ui,Segoe UI,Roboto,sans-serif;overflow:hidden}
@@ -115,9 +115,9 @@
     <optgroup label="Proteins"><option value="pdb:1CRN">Crambin (1CRN)</option><option value="pdb:1UBQ">Ubiquitin (1UBQ)</option><option value="pdb:3I40">Insulin (3I40)</option><option value="pdb:1HHO">Hemoglobin (1HHO)</option><option value="pdb:1IGT">Antibody IgG (1IGT)</option><option value="pdb:1GFL">Green fluorescent protein (1GFL)</option><option value="pdb:2LYZ">Lysozyme (2LYZ)</option><option value="pdb:1MBN">Myoglobin (1MBN)</option><option value="pdb:4HHB">Deoxyhaemoglobin (4HHB)</option><option value="pdb:1ATP">Protein kinase A (1ATP)</option></optgroup>
     <optgroup label="Bound complexes (+ ligand)"><option value="pdb:1HSG">HIV protease + drug (1HSG)</option><option value="pdb:6LU7">SARS-CoV-2 Mpro + inhibitor (6LU7)</option><option value="pdb:1STP">Streptavidin + biotin (1STP)</option><option value="pdb:2HHB">Hemoglobin + heme (2HHB)</option><option value="pdb:3PTB">Trypsin + benzamidine (3PTB)</option><option value="pdb:1M17">EGFR kinase + erlotinib (1M17)</option><option value="pdb:2XYT">COX-2 + ibuprofen-like (2XYT)</option><option value="pdb:4DFR">DHFR + methotrexate (4DFR)</option></optgroup>
     <optgroup label="🔮 AlphaFold (predicted, by UniProt)"><option value="af:P69905">Hemoglobin α (P69905)</option><option value="af:P01308">Insulin (P01308)</option><option value="af:P04637">p53 tumour suppressor (P04637)</option><option value="af:P00698">Lysozyme C (P00698)</option><option value="af:P0DTC2">SARS-CoV-2 spike (P0DTC2)</option><option value="af:P0DP23">Calmodulin (P0DP23)</option><option value="af:P02769">Serum albumin (P02769)</option></optgroup>
-    <optgroup label="DNA / DNA–protein"><option value="dna:build">🧬 Build B-DNA (from sequence)</option><option value="pdb:1BNA">B-DNA dodecamer (1BNA)</option><option value="pdb:1AOI">Nucleosome — DNA+histones (1AOI)</option><option value="pdb:1LMB">λ repressor–DNA (1LMB)</option><option value="pdb:1D66">GAL4–DNA (1D66)</option><option value="pdb:6TNA">tRNA (6TNA)</option></optgroup>
+    <optgroup label="DNA / DNA–protein"><option value="dna:build">🧬 Build B-DNA (from sequence)</option><option value="pdb:1BNA">B-DNA dodecamer (1BNA)</option><option value="pdb:1AOI">Nucleosome - DNA+histones (1AOI)</option><option value="pdb:1LMB">λ repressor–DNA (1LMB)</option><option value="pdb:1D66">GAL4–DNA (1D66)</option><option value="pdb:6TNA">tRNA (6TNA)</option></optgroup>
   </select>
-  <input type="text" id="findq" placeholder="Search any molecule — name · IUPAC · SMILES · PDB" autocomplete="off" style="flex:1 1 320px;min-width:230px;max-width:460px">
+  <input type="text" id="findq" placeholder="Search any molecule - name · IUPAC · SMILES · PDB" autocomplete="off" style="flex:1 1 320px;min-width:230px;max-width:460px">
   <button class="tbtn" id="findBtn" title="Search by common name (aspirin), systematic IUPAC name (2-acetyloxybenzoic acid), SMILES (CC(=O)O), or 4-char PDB ID (1CRN). 3D from PubChem · OPSIN · CACTUS · RCSB.">🔎</button>
   <div id="findSuggest" class="suggest" style="position:fixed;z-index:40;display:none;max-height:340px;overflow:auto"></div>
   <input type="text" id="pdbid" placeholder="PDB ID" maxlength="8" style="max-width:96px;text-transform:uppercase">
@@ -125,7 +125,7 @@
   <span class="sp"></span>
   <button class="tbtn" id="fitBtn" title="fit to view">⤢ Fit</button>
   <button class="tbtn" id="pngBtn">🖼 PNG</button>
-  <button class="tbtn" id="seqBtn" title="sequence viewer — click residues to highlight">🧬 Seq</button>
+  <button class="tbtn" id="seqBtn" title="sequence viewer - click residues to highlight">🧬 Seq</button>
   <button class="tbtn" id="figBtn" title="multi-panel figure builder">🎬 Figure</button>
   <button class="tbtn" id="tglR" title="show / hide appearance">🎨</button>
 </div>
@@ -268,8 +268,8 @@
   <div class="grp"><div class="lbl">🎬 Cinematic FX</div>
     <div class="row"><label class="tog"><input type="checkbox" id="fxOn"> ambient occlusion + bloom (SSAO·SMAA)</label></div>
     <div class="row"><label>Bloom</label><input type="range" id="fxBloom" min="0" max="1.5" step="0.05" value="0.5"><span class="num" id="fxBloomV">0.50</span></div>
-    <div class="row"><label title="only pixels brighter than this glow — lower it to bloom coloured atoms too, not just white">Glow threshold</label><input type="range" id="fxThresh" min="0" max="1" step="0.05" value="0.85"><span class="num" id="fxThreshV">0.85</span></div>
-    <div style="font-size:10px;color:var(--muted)">Softer contact shadows in crevices + glow. Heavier — toggle off on very large structures.</div>
+    <div class="row"><label title="only pixels brighter than this glow - lower it to bloom coloured atoms too, not just white">Glow threshold</label><input type="range" id="fxThresh" min="0" max="1" step="0.05" value="0.85"><span class="num" id="fxThreshV">0.85</span></div>
+    <div style="font-size:10px;color:var(--muted)">Softer contact shadows in crevices + glow. Heavier - toggle off on very large structures.</div>
   </div>
   <div class="grp"><div class="lbl">⚛ Atomic view (Bohr model)</div>
     <div class="row"><label>Spread</label><input type="range" id="atSpread" min="1.5" max="8" step="0.5" value="4"><span class="num" id="atSpreadV">4.0</span></div>
@@ -293,7 +293,7 @@
   </div>
   <div class="grp"><div class="lbl">Surface</div>
     <div class="row"><label>Detail</label><input type="range" id="surfQual" min="0.35" max="1.6" step="0.05" value="0.75"><span class="num" id="surfQualV">0.75</span></div>
-    <div class="row"><label title="Laplacian relaxation passes — higher = smoother, less blocky">Smoothing</label><input type="range" id="surfSmooth" min="0" max="8" step="1" value="3"><span class="num" id="surfSmoothV">3</span></div>
+    <div class="row"><label title="Laplacian relaxation passes - higher = smoother, less blocky">Smoothing</label><input type="range" id="surfSmooth" min="0" max="8" step="1" value="3"><span class="num" id="surfSmoothV">3</span></div>
     <div class="row"><label>Inflate</label><input type="range" id="surfProbe" min="0" max="1.6" step="0.1" value="0.4"><span class="num" id="surfProbeV">0.4</span></div>
     <div class="row"><label>Opacity</label><input type="range" id="surfOpac" min="0.15" max="1" step="0.05" value="1"><span class="num" id="surfOpacV">1.0</span></div>
     <div class="row"><label class="tog"><input type="checkbox" id="surfLig" checked> show ligands</label></div>
@@ -334,7 +334,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-// Cinematic post-FX (SSAO/bloom/SMAA) are loaded LAZILY on first enable — see ensureFX(). They must NOT be static imports:
+// Cinematic post-FX (SSAO/bloom/SMAA) are loaded LAZILY on first enable - see ensureFX(). They must NOT be static imports:
 // vendor/jsm/postprocessing/ isn't vendored, so a static import 404s on the served site and kills the whole module (blank canvas).
 const $ = id=>document.getElementById(id);
 
@@ -371,7 +371,7 @@ const _pmrem=new THREE.PMREMGenerator(renderer); scene.environment=_pmrem.fromSc
 renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
 const camera=new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.1, 5000); camera.position.set(0,0,60);
 const controls=new OrbitControls(camera, renderer.domElement); controls.enableDamping=true; controls.enableZoom=false;   // wheel/trackpad routed through the zoom slider instead (see below)
-// Always orbit about the (visible) centre of mass — even after panning/moving the model, so it never spins about a distant point.
+// Always orbit about the (visible) centre of mass - even after panning/moving the model, so it never spins about a distant point.
 function molWorldCOM(){ const A=MOL.atoms; if(!A.length) return new THREE.Vector3(); let x=0,y=0,z=0,n=0;
   for(const a of A){ if(a.hidden)continue; x+=a.x;y+=a.y;z+=a.z;n++; } if(!n){ for(const a of A){x+=a.x;y+=a.y;z+=a.z;} n=A.length; }
   return molGroup.localToWorld(new THREE.Vector3(x/n,y/n,z/n)); }
@@ -391,7 +391,7 @@ function updateGizmo(){ if(builderOn && builderSel>=0 && MOL.atoms[builderSel]){
 // ---------- optional cinematic post-processing (SSAO + bloom + SMAA), loaded lazily on first enable ----------
 let composer=null, ssaoPass=null, bloomPass=null, _fxMods=null, _fxLoading=false;
 // Load the postprocessing passes from the CDN on demand. Explicit CDN URLs (not the import map) so relative deps (./Pass.js,
-// ../shaders/…) resolve from the CDN too, while their bare `three` import still maps to the app's three — works served & file://.
+// ../shaders/…) resolve from the CDN too, while their bare `three` import still maps to the app's three - works served & file://.
 async function ensureFX(){ if(_fxMods) return _fxMods; const B='https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/';
   const m=await Promise.all([ import(B+'EffectComposer.js'), import(B+'RenderPass.js'), import(B+'SSAOPass.js'), import(B+'UnrealBloomPass.js'), import(B+'SMAAPass.js'), import(B+'OutputPass.js') ]);
   _fxMods={ EffectComposer:m[0].EffectComposer, RenderPass:m[1].RenderPass, SSAOPass:m[2].SSAOPass, UnrealBloomPass:m[3].UnrealBloomPass, SMAAPass:m[4].SMAAPass, OutputPass:m[5].OutputPass }; return _fxMods; }
@@ -403,7 +403,7 @@ function buildComposer(){ if(composer||!_fxMods) return; const F=_fxMods; compos
   composer.addPass(new F.OutputPass()); }
 const fxOn=()=>$('fxOn')&&$('fxOn').checked;
 function renderFrame(w,h){
-  if(fxOn()){ if(!_fxMods){ if(!_fxLoading){ _fxLoading=true; ensureFX().then(()=>{buildComposer();}).catch(e=>{ if($('fxOn'))$('fxOn').checked=false; if($('status'))$('status').textContent='cinematic FX need internet (CDN) — disabled'; }); } renderer.render(scene,camera); return; }   // still loading → plain render this frame
+  if(fxOn()){ if(!_fxMods){ if(!_fxLoading){ _fxLoading=true; ensureFX().then(()=>{buildComposer();}).catch(e=>{ if($('fxOn'))$('fxOn').checked=false; if($('status'))$('status').textContent='cinematic FX need internet (CDN) - disabled'; }); } renderer.render(scene,camera); return; }   // still loading → plain render this frame
     buildComposer(); if(!composer){ renderer.render(scene,camera); return; }
     if(bloomPass){ bloomPass.strength=+($('fxBloom')?.value ?? 0.5); bloomPass.threshold=+($('fxThresh')?.value ?? 0.85); } if(w){composer.setSize(w,h);} composer.render(); if(w){composer.setSize(innerWidth,innerHeight);} }
   else renderer.render(scene,camera); }
@@ -457,14 +457,14 @@ function parseXYZ(text){ const L=text.split(/\r?\n/), n=+L[0], atoms=[];
 function parseSDF(text){ const L=text.split(/\r?\n/), c=L[3]||'', na=+c.slice(0,3), nb=+c.slice(3,6), atoms=[],bonds=[];
   for(let i=0;i<na;i++){ const l=L[4+i]; atoms.push({el:l.slice(31,34).trim().toUpperCase(),x:+l.slice(0,10),y:+l.slice(10,20),z:+l.slice(20,30),name:l.slice(31,34).trim(),resName:'LIG',resSeq:'1',chain:'A',serial:i+1}); }
   for(let i=0;i<nb;i++){ const l=L[4+na+i]; bonds.push([(+l.slice(0,3))-1,(+l.slice(3,6))-1]); } return {atoms,bonds}; }
-// Tripos MOL2 (SYBYL) — common export from docking/RDKit/OpenBabel; has explicit bonds
+// Tripos MOL2 (SYBYL) - common export from docking/RDKit/OpenBabel; has explicit bonds
 function parseMol2(text){ const L=text.split(/\r?\n/), atoms=[], bonds=[]; let sec='';
   for(const raw of L){ const ln=raw.trim(); if(ln.startsWith('@<TRIPOS>')){ sec=ln.slice(9); continue; }
     if(sec==='ATOM'){ const p=ln.split(/\s+/); if(p.length<6) continue; let el=p[5].split('.')[0].toUpperCase(); if(!COV[el]) el=el.replace(/[^A-Z]/g,'').slice(0,2)||'C';
       atoms.push({el, x:+p[2],y:+p[3],z:+p[4], name:p[1], resName:(p[7]||'MOL').slice(0,3), resSeq:p[6]||'1', chain:'A', serial:atoms.length+1, het:false}); }
     else if(sec==='BOND'){ const p=ln.split(/\s+/); if(p.length<4) continue; const a=(+p[1])-1, b=(+p[2])-1; if(a>=0&&b>=0) bonds.push([a,b]); } }
   return {atoms, bonds}; }
-// GROMACS .gro — fixed columns, coordinates in nm (×10 → Å)
+// GROMACS .gro - fixed columns, coordinates in nm (×10 → Å)
 function parseGro(text){ const L=text.split(/\r?\n/), n=+((L[1]||'').trim()), atoms=[];
   for(let i=0;i<n && 2+i<L.length;i++){ const l=L[2+i]; const name=l.slice(10,15).trim(), x=+l.slice(20,28)*10, y=+l.slice(28,36)*10, z=+l.slice(36,44)*10; if(!isFinite(x)) continue;
     let el=name.replace(/[0-9]/g,'').slice(0,2).toUpperCase(); if(!COV[el]) el=el[0]||'C';
@@ -576,7 +576,7 @@ function updateClip(){ clipEnabled=$('clipOn').checked; const ax=curClipAxis, fl
 function showAtomProps(gi){ const A=MOL.atoms, a=A[gi], sym=(a.el||'').replace('BASE_',''), e=ELEM[sym];
   const nb=[]; for(const b of MOL.bonds){ if(b[0]===gi) nb.push(b[1]); else if(b[1]===gi) nb.push(b[0]); }
   const neighEls=nb.map(j=>(A[j].el||'').replace('BASE_','')); const p=$('atomProps');
-  p.querySelector('.hd').innerHTML=`<span class="dot" style="background:${atomColor(a)}"></span>${e?e[0]:sym} — ${a.name||sym}`;
+  p.querySelector('.hd').innerHTML=`<span class="dot" style="background:${atomColor(a)}"></span>${e?e[0]:sym} - ${a.name||sym}`;
   let h='';
   if(e){ h+=`<div><span class="k">Element</span><b>${sym}</b> · Z=${e[1]}</div>`;
     h+=`<div><span class="k">Atomic mass</span>${e[2]} u</div>`;
@@ -637,7 +637,7 @@ const NUC_ANCHOR={P:4,"C4'":3,"C1'":2,BB:2,"C3'":1};   // backbone-trace atom pr
 const BASE_COL={A:'#ff5b6e',DA:'#ff5b6e',G:'#4dff88',DG:'#4dff88',C:'#ffd23f',DC:'#ffd23f',T:'#5db0ff',DT:'#5db0ff',U:'#c07bff',RU:'#c07bff'};
 function structHasNucleic(){ if(MOL._dna) return true; return MOL.atoms.some(a=>isNuc(a.resName)&&NUC_ANCHOR[a.name]); }
 function isMacro(){ return structHasNucleic() || MOL.atoms.some(a=>!a.het&&a.name==='CA'); }   // has a protein or nucleic backbone
-const MACRO_WARN=' ⚠ best for proteins/DNA — use Ball & stick for small molecules';
+const MACRO_WARN=' ⚠ best for proteins/DNA - use Ball & stick for small molecules';
 // ---------- selection & isolation ----------
 let selChain='', selKind='';
 function kindOf(a){ if(isSolvent(a))return'water'; if(a.het)return'ligand'; if(isNuc(a.resName)||NUC_ANCHOR[a.name])return'nucleic'; return'protein'; }
@@ -646,7 +646,7 @@ function populateChains(){ const s=$('selChain'); if(!s)return; const set=[...ne
   s.innerHTML='<option value="">(all chains)</option>'+set.map(c=>`<option value="${c}">chain ${c}</option>`).join(''); selChain=''; }
 function selAct(action){ const p=selPred(); let n=0;
   if((action==='isolate'||action==='hide') && !MOL.atoms.some(a=>p(a))){   // nothing matches → would blank the view; refuse + flash red
-    const seg=$('selKind'); if(seg){ seg.classList.remove('blip'); void seg.offsetWidth; seg.classList.add('blip'); } if($('selOut'))$('selOut').textContent='empty selection — nothing to '+action; return; }
+    const seg=$('selKind'); if(seg){ seg.classList.remove('blip'); void seg.offsetWidth; seg.classList.add('blip'); } if($('selOut'))$('selOut').textContent='empty selection - nothing to '+action; return; }
   if(action==='isolate') MOL.atoms.forEach(a=>{ a.hidden=!p(a); if(p(a))n++; });
   else if(action==='hide') MOL.atoms.forEach(a=>{ if(p(a)){a.hidden=true;n++;} });
   else if(action==='colour'){ const c=$('selColor').value; MOL.atoms.forEach(a=>{ if(p(a)){a.ovcol=c;n++;} }); }
@@ -656,7 +656,7 @@ function selAct(action){ const p=selPred(); let n=0;
 function activeSite(radiusArg){ const A=MOL.atoms, radius=+radiusArg || +($('pocketR')&&$('pocketR').value) || 4.5;
   const groups={}; for(let i=0;i<A.length;i++){ const a=A[i]; if(a.het && !isSolvent(a)){ const k=a.chain+'|'+a.resSeq+'|'+a.resName; (groups[k]=groups[k]||[]).push(i); } }
   const keys=Object.keys(groups);
-  if(!keys.length){ const b=$('activeSiteBtn'); if(b){ b.classList.remove('blip'); void b.offsetWidth; b.classList.add('blip'); } if($('selOut'))$('selOut').textContent='no ligand found — need a bound non-water HETATM (try 1HSG, 3PTB, 4DFR…)'; return; }
+  if(!keys.length){ const b=$('activeSiteBtn'); if(b){ b.classList.remove('blip'); void b.offsetWidth; b.classList.add('blip'); } if($('selOut'))$('selOut').textContent='no ligand found - need a bound non-water HETATM (try 1HSG, 3PTB, 4DFR…)'; return; }
   keys.sort((x,y)=>groups[y].length-groups[x].length); const ligKey=keys[0], ligIdx=groups[ligKey], R2=radius*radius;   // biggest non-solvent HETATM = the ligand
   const pocket=new Set();
   for(let i=0;i<A.length;i++){ const a=A[i]; if(isSolvent(a))continue; if(a.chain+'|'+a.resSeq+'|'+a.resName===ligKey)continue;
@@ -689,7 +689,7 @@ function computeSS(atoms){ const helix=new Set(), sheet=new Set(), byChain={};
     for(let i=0;i+4<n;i++){ if(d(i,i+2)<6.2 && d(i,i+3)<6.0 && d(i,i+4)<6.7){ for(let k=i;k<=i+4;k++) helix.add(ch+':'+cas[k].resSeq); } }   // α-helix
     for(let i=0;i+2<n;i++){ const dd=d(i,i+2); if(dd>6.2 && dd<7.6 && !helix.has(ch+':'+cas[i].resSeq)){ sheet.add(ch+':'+cas[i].resSeq); sheet.add(ch+':'+cas[i+1].resSeq); sheet.add(ch+':'+cas[i+2].resSeq); } } }   // extended strand
   return {helix,sheet}; }
-// flat ribbon (rectangular cross-section swept along the curve) — arrow=true tapers to a β-strand arrowhead
+// flat ribbon (rectangular cross-section swept along the curve) - arrow=true tapers to a β-strand arrowhead
 // swept ribbon with a ROUNDED-RECTANGLE (superellipse) cross-section → smooth, professional ribbons/arrows
 const _RIBPROF=(function(){ const M=28, p=[]; for(let k=0;k<M;k++){ const a=k/M*Math.PI*2, cx=Math.cos(a), cy=Math.sin(a);
   p.push([Math.sign(cx)*Math.pow(Math.abs(cx),0.4), Math.sign(cy)*Math.pow(Math.abs(cy),0.4)]); } return p; })();
@@ -747,16 +747,16 @@ function loadDataCSV(text,fname){ const rows=text.replace(/^﻿/,'').trim().spli
     else if(p.length>=3){ map.set(p[0]+'|'+p[1], val); }                                   // chain,res,value
     else { const id=p[0], m=id.match(/^([A-Za-z]?)[:_ ]?(-?\d+)$/); if(m&&m[1]) map.set(m[1]+'|'+m[2], val); map.set('*|'+(m?m[2]:id), val); }  // res,value (chain optional)
     if(val<vmin)vmin=val; if(val>vmax)vmax=val; n++; }
-  if(!n){ $('dataOut').textContent='no numeric rows found — expected e.g. "A,45,1.3"'; return; }
+  if(!n){ $('dataOut').textContent='no numeric rows found - expected e.g. "A,45,1.3"'; return; }
   _dataMap=map; _dataMode=mode; _dataRange={min:vmin,max:vmax}; applyDataToAtoms();
-  if(!_dataMatched){ $('dataOut').textContent=`loaded ${n} values but 0 matched this structure — check chain/residue IDs`; $('dataOut').style.color='#ffb570'; return; }
+  if(!_dataMatched){ $('dataOut').textContent=`loaded ${n} values but 0 matched this structure - check chain/residue IDs`; $('dataOut').style.color='#ffb570'; return; }
   $('dataOut').style.color=''; $('dataOut').textContent=`${_dataMatched} atoms coloured · ${n} ${mode==='atom'?'atoms':'residues'} · ${vmin.toPrecision(3)} → ${vmax.toPrecision(3)}`;
   curCol='data'; [...$('colSeg').children].forEach(x=>x.classList.toggle('on',x.dataset.col==='data')); rebuild(); }
 function applyDataToAtoms(){ _dataMatched=0; if(!_dataMap){ MOL.atoms.forEach(a=>a.dv=null); return; }
   MOL.atoms.forEach(a=>{ let v; if(_dataMode==='atom') v=_dataMap.get('#'+a.serial);
     else { v=_dataMap.get(a.chain+'|'+a.resSeq); if(v==null) v=_dataMap.get('*|'+a.resSeq); }
     a.dv=(v==null?null:v); if(v!=null)_dataMatched++; }); }
-let _ccx=null;   // colour context (b-factor range, per-chain residue range) — recomputed each rebuild
+let _ccx=null;   // colour context (b-factor range, per-chain residue range) - recomputed each rebuild
 function computeColorCtx(){ const A=MOL.atoms; let bmin=1e9,bmax=-1e9; const cs={};
   for(const a of A){ const b=a.b||0; if(b<bmin)bmin=b; if(b>bmax)bmax=b; const s=+a.resSeq; if(!cs[a.chain])cs[a.chain]={min:1e9,max:-1e9}; if(s<cs[a.chain].min)cs[a.chain].min=s; if(s>cs[a.chain].max)cs[a.chain].max=s; }
   _ccx={bmin,bmax,cs,isPLDDT:(bmin>=0&&bmax<=100&&bmax>1)}; }   // AF pLDDT lives in 0..100
@@ -841,7 +841,7 @@ function updateLegend(){ const el=$('legend'); if(!el)return; if(!$('legendOn').
   const c=legendCanvas(1); if(!c){ el.classList.remove('on'); return; } el.width=c.width; el.height=c.height; el.getContext('2d').clearRect(0,0,c.width,c.height); el.getContext('2d').drawImage(c,0,0); el.classList.add('on'); }
 function compositeLegend(target, scale){ if(!$('legendOn')||!$('legendOn').checked) return; const c=legendCanvas(scale||1); if(!c) return; const x=target.getContext('2d'); x.drawImage(c, 10, target.height-c.height-10); }
 function atomRad(a,rep){ const asc=+$('atomScale').value, br=+$('bondR').value;
-  if(rep==='stick') return br;                                 // sticks: uniform thin (even DNA) — distinct from ball & stick
+  if(rep==='stick') return br;                                 // sticks: uniform thin (even DNA) - distinct from ball & stick
   if(a.r!=null) return a.r*(rep==='space'?1.5:1.0);            // custom (DNA) radius
   if(rep==='space') return elVdw(a.el);
   return elVdw(a.el)*asc; }
@@ -910,7 +910,7 @@ function buildSurface(){ const AG=2.2, iso=Math.exp(-AG);
     if(x+1<nx && (field[idx(x+1,y,z)]>=iso)!==in0) quad(cell(x,y-1,z-1),cell(x,y,z-1),cell(x,y,z),cell(x,y-1,z));
     if(y+1<ny && (field[idx(x,y+1,z)]>=iso)!==in0) quad(cell(x-1,y,z-1),cell(x,y,z-1),cell(x,y,z),cell(x-1,y,z));
     if(z+1<nz && (field[idx(x,y,z+1)]>=iso)!==in0) quad(cell(x-1,y-1,z),cell(x,y-1,z),cell(x,y,z),cell(x-1,y,z)); }
-  // Laplacian smoothing — Surface Nets is faceted at grid resolution. Relax POSITIONS *and* NORMALS toward neighbour
+  // Laplacian smoothing - Surface Nets is faceted at grid resolution. Relax POSITIONS *and* NORMALS toward neighbour
   // averages: the per-atom metaball bumps live mostly in the (field-gradient) normals, so smoothing normals is what
   // actually removes the "chunky" look. Adjacency (_smAdj) is reused for the normal pass below.
   const _smN=pos.length/3, _smIt=Math.round(+($('surfSmooth')?$('surfSmooth').value:3)); let _smAdj=null;
@@ -1005,7 +1005,7 @@ function buildAtomic(){ atomicGroup=new THREE.Group(); electronOrbits=[]; const 
   $('status').textContent=`${idx.length} atoms · atomic (Bohr) view · ${electronOrbits.reduce((s,o)=>s+o.es.length,0)} e⁻`; }
 // ---------- aura glow: additive BackSide shells around each atom (Unity-style bloom; ported from brainWhiz) ----------
 const AURA_LAYERS=8;   // more, finer shells → smooth glow falloff (pulses without visible stepping)
-const ATOMIC_MAX=60;   // ⚛ Atoms view draws every proton/neutron/electron — cap so big structures don't spawn 10⁴ meshes & freeze
+const ATOMIC_MAX=60;   // ⚛ Atoms view draws every proton/neutron/electron - cap so big structures don't spawn 10⁴ meshes & freeze
 let _atomicWarn='';    // deferred status: the ⚛ Atoms fallback warning must survive the ball&stick status line that follows
 // Single-pass Fresnel glow: opacity rises smoothly toward the silhouette (no discrete shell bands). Additive back-side.
 function auraGlowMat(colorHex, strength){ return new THREE.ShaderMaterial({
@@ -1013,7 +1013,7 @@ function auraGlowMat(colorHex, strength){ return new THREE.ShaderMaterial({
   vertexShader:'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
   fragmentShader:'uniform vec3 uColor; uniform float uStr; uniform float uPow; varying vec3 vN; varying vec3 vV; void main(){ float f=pow(1.0-abs(dot(normalize(vN),normalize(vV))),uPow); gl_FragColor=vec4(uColor, clamp(f*uStr,0.0,1.0)); }',
   transparent:true, blending:THREE.AdditiveBlending, depthWrite:false, depthTest:false, side:THREE.BackSide, toneMapped:false, fog:false }); }
-// Vertex-coloured Fresnel glow (for the merged ribbon aura — each vertex carries its ribbon segment's colour).
+// Vertex-coloured Fresnel glow (for the merged ribbon aura - each vertex carries its ribbon segment's colour).
 function auraGlowMatVC(strength, pow){ return new THREE.ShaderMaterial({
   uniforms:{ uStr:{value:strength}, uPow:{value:pow} },
   vertexShader:'attribute vec3 aCol; varying vec3 vC; varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); vC=aCol; gl_Position=projectionMatrix*mv; }',
@@ -1037,7 +1037,7 @@ function buildAura(){ if(!$('auraOn').checked) return; const reachG=+$('auraSize
       auraGroup=new THREE.Group(); auraGroup.renderOrder=-1; auraGroup.add(mesh); molGroup.add(auraGroup); }
     return; }
   const A=MOL.atoms, showH=$('showH').checked, hideSolv=$('hideSolvent').checked;
-  const atomic=(curRep==='atomic'), sp=atomic?+$('atSpread').value:1;   // atomic view spreads atoms by 'Spread' — match it
+  const atomic=(curRep==='atomic'), sp=atomic?+$('atSpread').value:1;   // atomic view spreads atoms by 'Spread' - match it
   const idx=[]; for(let i=0;i<A.length;i++){ const a=A[i]; if(!showH&&a.el==='H')continue; if(hideSolv&&isSolvent(a))continue; if(a.hidden)continue; if(atomic&&!ELEM[(a.el||'').replace('BASE_','')])continue; idx.push(i); } if(!idx.length) return;
   auraGroup=new THREE.Group(); auraGroup.renderOrder=-1; const col=new THREE.Color($('auraColor').value), reach=+$('auraSize').value, I=+$('auraIntensity').value;
   const geo=new THREE.SphereGeometry(1,16,12);
@@ -1065,7 +1065,7 @@ function clipPoly(faces,pn,pd){ const eps=1e-7, out=[], cap=[]; const sd=p=>pn.x
 function buildVoronoi(){ voronoiGroup=new THREE.Group(); const A=MOL.atoms, showH=$('showH').checked, hideSolv=$('hideSolvent').checked;
   const idx=[]; for(let i=0;i<A.length;i++){ const a=A[i]; if(!showH&&a.el==='H')continue; if(hideSolv&&isSolvent(a))continue; if(a.hidden)continue; idx.push(i); }
   if(!idx.length){ molGroup.add(voronoiGroup); return; }
-  if(idx.length>400){ $('status').textContent=`${idx.length} atoms — Cells view is for smaller molecules (≤400)`; molGroup.add(voronoiGroup); return; }
+  if(idx.length>400){ $('status').textContent=`${idx.length} atoms - Cells view is for smaller molecules (≤400)`; molGroup.add(voronoiGroup); return; }
   const H=3.0, CUT=2*H, C2=CUT*CUT, pos=[], col=[], tmp=new THREE.Color();
   for(const i of idx){ const a=A[i], ci=new THREE.Vector3(a.x,a.y,a.z); let faces=cubeFaces(ci,H);
     for(const j of idx){ if(j===i)continue; const b=A[j], dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z, d2=dx*dx+dy*dy+dz*dz; if(d2>C2||d2<1e-6)continue;
@@ -1124,7 +1124,7 @@ function rebuild(){ clearMesh(); const A=MOL.atoms; if(!A.length){ $('status').t
   computeColorCtx(); updateLegend(); $('status').style.color='';
   if(curRep==='atomic'){ const showH0=$('showH').checked;
     const nA=A.filter(a=>!a.hidden && !(!showH0&&a.el==='H') && ELEM[(a.el||'').replace('BASE_','')]).length;
-    if(nA>ATOMIC_MAX){ _atomicWarn=`⚛ Atoms view is for ≤${ATOMIC_MAX} atoms — this has ${nA} (would draw thousands of electrons). Showing ball & stick; isolate a ligand/residue, then ⚛ Atoms.`; curRep='bas'; [...$('repSeg').children].forEach(x=>x.classList.toggle('on',x.dataset.rep==='bas')); }
+    if(nA>ATOMIC_MAX){ _atomicWarn=`⚛ Atoms view is for ≤${ATOMIC_MAX} atoms - this has ${nA} (would draw thousands of electrons). Showing ball & stick; isolate a ligand/residue, then ⚛ Atoms.`; curRep='bas'; [...$('repSeg').children].forEach(x=>x.classList.toggle('on',x.dataset.rep==='bas')); }
     else { buildAtomic(); decorations(); return; } }
   if(curRep==='voronoi'){ buildVoronoi(); decorations(); return; }
   if(curRep==='surface'){ surfMesh=buildSurface(); if(surfMesh) molGroup.add(surfMesh);
@@ -1134,7 +1134,7 @@ function rebuild(){ clearMesh(); const A=MOL.atoms; if(!A.length){ $('status').t
   const hasBB=MOL.atoms.some(a=>!a.het && a.name==='CA') || structHasNucleic();
   const cartoon=(curRep==='cartoon') && hasBB;                     // no protein/nucleic backbone → fall back to ball&stick (don't blank)
   const rep = (curRep==='cartoon') ? 'bas' : curRep;               // cartoon: ribbon + HETATM ligands as ball&stick
-  if(curRep==='cartoon' && !hasBB) $('status').textContent='no backbone to ribbon — showing ball & stick';
+  if(curRep==='cartoon' && !hasBB) $('status').textContent='no backbone to ribbon - showing ball & stick';
   if(cartoon){ cartoonGroup=buildCartoon(); molGroup.add(cartoonGroup); }
   const hideSolv=$('hideSolvent').checked;
   const sideCh=cartoon && $('sideChains').checked, BB=new Set(['N','CA','C','O']);
@@ -1167,7 +1167,7 @@ function loadMol(m,name){ if(!m.atoms.length){ $('status').textContent='no atoms
   _dataMap=null; _dataRange=null; _dataMatched=0; if($('dataOut'))$('dataOut').textContent=''; if(curCol==='data'){ curCol='element'; if($('colSeg'))[...$('colSeg').children].forEach(x=>x.classList.toggle('on',x.dataset.col==='element')); }   // CSV data is per-structure
   populateChains(); selKind=''; if($('selKind'))[...$('selKind').children].forEach(x=>x.classList.remove('on'));
   resSel.clear(); if($('seqPanel')&&$('seqPanel').classList.contains('on')) buildSeqPanel();
-  rebuild(); fitCamera(); syncZoom(); if($('clipOn').checked) updateClip(); if(name) document.title='molWhiz — '+name; }
+  rebuild(); fitCamera(); syncZoom(); if($('clipOn').checked) updateClip(); if(name) document.title='molWhiz - '+name; }
 function fitCamera(){ if(!MOL.atoms.length) return; const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9]; let r=0;
   for(const a of MOL.atoms){ const p=[a.x,a.y,a.z]; for(let k=0;k<3;k++){ if(p[k]<mn[k])mn[k]=p[k]; if(p[k]>mx[k])mx[k]=p[k]; } r=Math.max(r,Math.hypot(a.x,a.y,a.z)); }
   r=Math.max(r,5); const d=r/Math.sin(camera.fov*Math.PI/360)*1.25;
@@ -1175,7 +1175,7 @@ function fitCamera(){ if(!MOL.atoms.length) return; const mn=[1e9,1e9,1e9],mx=[-
   molGroup.rotation.set(0,0,0); controls.target.set(0,0,0);
   if(MOL._dna){ camera.up.set(0,0,1); camera.position.set(d||60,0,0); controls.update(); return; }   // DNA: side-on, helix (z) vertical
   camera.up.set(0,1,0); camera.position.set(0,0,d||60); controls.update(); }   // standard +Z view, Y-up → consistent, predictable orbit controls
-// zoom slider (on-canvas) drives camera distance along the current view direction — reliable, never clips out
+// zoom slider (on-canvas) drives camera distance along the current view direction - reliable, never clips out
 const ZFAR=8.0, ZNEAR=0.10, ZSPAN=ZFAR-ZNEAR;   // slider 0 → ZFAR·R (far), 100 → ZNEAR·R (close)
 function zoomBounds(){ const mr=molR||30; return {mr, min:mr*ZNEAR, max:mr*ZFAR}; }
 function setZoom(v){ const {mr}=zoomBounds(), dist=mr*(ZFAR-(v/100)*ZSPAN); let dir=camera.position.clone().sub(controls.target); if(dir.lengthSq()<1e-6)dir.set(0,0,1); dir.normalize(); camera.position.copy(controls.target).add(dir.multiplyScalar(dist)); controls.update(); }
@@ -1472,7 +1472,7 @@ $('buildDelMol').addEventListener('click',builderDeleteMol); $('buildUndo').addE
 addEventListener('keydown',e=>{ if((e.metaKey||e.ctrlKey)&&(e.key==='z'||e.key==='Z')){ const t=(e.target.tagName||''); if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return; e.preventDefault(); undo(); } });
 $('buildDel').addEventListener('click',builderDelete);
 $('buildFillH').addEventListener('click',builderFillH);
-$('buildNew').addEventListener('click',()=>{ MOL={atoms:[],bonds:[]}; builderSel=-1; isDNA=false; refreshBuild(); document.title='molWhiz — new'; });
+$('buildNew').addEventListener('click',()=>{ MOL={atoms:[],bonds:[]}; builderSel=-1; isDNA=false; refreshBuild(); document.title='molWhiz - new'; });
 $('measKeep').addEventListener('click',()=>{ if(measSel.length>=2){ savedMeasures.push(measSel.slice()); measSel=[]; drawMeasure(); $('measOut').textContent=savedMeasures.length+' kept · click atoms for a new one'; } });
 $('measClear').addEventListener('click',()=>{ measSel=[]; savedMeasures=[]; clearMeasureGeo(); $('measOut').textContent=''; });
 $('dnaBtn').addEventListener('click',()=>buildDNA($('dnaSeq').value));
@@ -1538,15 +1538,15 @@ async function fetchChem(qArg){ const q=(typeof qArg==='string'?qArg:$('findq').
     $('status').textContent='trying NCI CACTUS …';                                                                  // 3) CACTUS resolves many names (incl. IUPAC) to 3D
     try{ const r=await fetch(`https://cactus.nci.nih.gov/chemical/structure/${eq}/file?format=sdf&get3d=true`); if(r.ok && _load3D(parseSDF(await r.text()),q,'CACTUS')) return; }catch(e){}
   }
-  $('status').textContent='no 3D match for “'+q+'” — try a common name, an IUPAC name, a SMILES, or a PDB ID'; }
+  $('status').textContent='no 3D match for “'+q+'” - try a common name, an IUPAC name, a SMILES, or a PDB ID'; }
 async function fetchPdb(idArg){ const id=(typeof idArg==='string'?idArg:$('pdbid').value).trim().toUpperCase(); if(!/^[0-9A-Z]{4}$/.test(id)){ $('status').textContent='enter a 4-char PDB ID'; return; }
   $('status').textContent='fetching '+id+' …';
   try{ const r=await fetch(`https://files.rcsb.org/download/${id}.pdb`); if(!r.ok) throw new Error(r.status); loadMol(parsePDB(await r.text()),id); return; }
   catch(err){ /* large/modern entries may be mmCIF-only → fall back to .cif */ }
   try{ const r=await fetch(`https://files.rcsb.org/download/${id}.cif`); if(!r.ok) throw new Error(r.status); loadMol(parseCIF(await r.text()),id); }
-  catch(err){ $('status').textContent='fetch failed ('+err.message+') — try Open file'; } }
+  catch(err){ $('status').textContent='fetch failed ('+err.message+') - try Open file'; } }
 // AlphaFold: predicted structure by UniProt accession. Ask the API for the current model URL
-// (versions bump over time — v6 as of 2025), then fall back to versioned direct URLs.
+// (versions bump over time - v6 as of 2025), then fall back to versioned direct URLs.
 async function fetchAlphaFold(accArg){ const acc=(typeof accArg==='string'?accArg:$('afid').value).trim().toUpperCase(); if(!/^[0-9A-Z]{6,10}$/.test(acc)){ $('status').textContent='enter a UniProt accession (e.g. P69905)'; return; }
   $('status').textContent='fetching AlphaFold '+acc+' …';
   try{ const meta=await fetch(`https://alphafold.ebi.ac.uk/api/prediction/${acc}`); if(meta.ok){ const j=await meta.json(); const rec=j&&j[0], url=rec&&(rec.pdbUrl||rec.cifUrl);
@@ -1559,7 +1559,7 @@ async function afSuggest(q){ const el=$('afSuggest'); if(!el)return;
   try{ const r=await fetch(`https://rest.uniprot.org/uniprotkb/search?query=${encodeURIComponent(q)}+AND+reviewed:true&fields=accession,protein_name,organism_name,gene_names&size=8&format=json`); if(!r.ok){el.innerHTML='';return;} const j=await r.json(); el.innerHTML='';
     (j.results||[]).forEach(u=>{ const acc=u.primaryAccession, nm=(u.proteinDescription&&u.proteinDescription.recommendedName&&u.proteinDescription.recommendedName.fullName&&u.proteinDescription.recommendedName.fullName.value)||'',
       gene=(u.genes&&u.genes[0]&&u.genes[0].geneName&&u.genes[0].geneName.value)||'', org=(u.organism&&u.organism.scientificName)||'';
-      const d=document.createElement('div'); d.className='afitem'; d.innerHTML=`<b>${acc}</b> ${gene?gene+' · ':''}${nm} — <span style="color:var(--muted)">${org}</span>`; d.title=`${acc} · ${gene} ${nm} (${org})`;
+      const d=document.createElement('div'); d.className='afitem'; d.innerHTML=`<b>${acc}</b> ${gene?gene+' · ':''}${nm} - <span style="color:var(--muted)">${org}</span>`; d.title=`${acc} · ${gene} ${nm} (${org})`;
       d.addEventListener('click',()=>{ $('afid').value=acc; el.innerHTML=''; fetchAlphaFold(acc); }); el.appendChild(d); }); }catch(e){ el.innerHTML=''; } }
 // ---------- export / presets ----------
 const CFG_IDS=['material','atomShape','bondShape','atomScale','bondR','showH','hideSolvent','wireframe','flatShade','rim','auraOn','auraColor','auraRainbow','auraSize','auraIntensity','auraPulse','surfQual','surfSmooth','surfProbe','surfOpac','surfLig','atSpread','atNuc','atESpeed','atShells','clipOn','clipPos','clipFlip','bg','dnaSeq','dnaRadius','dnaRise','dnaTwist','dnaBB','dnaBase','dnaRung','colA','colT','colG','colC','colBB','ltExposure','ltEnv','ltTone','ltAmb','ltSky','ltGround','ltKey','ltKeyCol','ltKeyAz','ltKeyEl','ltFill','ltFillCol','ltBack','ltBackCol','ltFinish','ltRough','ltMetal'];
@@ -1579,12 +1579,12 @@ function molToPDB(){ const A=MOL.atoms, f=(v,w)=>String(v).padStart(w); let s=''
   MOL.bonds.forEach(b=>{ s+='CONECT'+f(b[0]+1,5)+f(b[1]+1,5)+'\n'; }); return s+'END\n'; }
 // molWhiz native formats: .mwz = one scene (molecule + appearance + camera); .mwzproj = project (scenes[])
 function currentScene(){ const ss=MOL.ss?{helix:[...MOL.ss.helix],sheet:[...MOL.ss.sheet]}:null;
-  return {molwhiz:'mwz',v:1,name:(document.title||'molWhiz').replace('molWhiz — ',''),mol:{atoms:MOL.atoms,bonds:MOL.bonds,_dna:!!MOL._dna,ss},cfg:snapCfg()}; }
-function saveScene(){ dl(((document.title||'scene').replace('molWhiz — ','').replace(/[^\w]+/g,'_')||'scene')+'.mwz', JSON.stringify(currentScene()), 'application/json'); }
+  return {molwhiz:'mwz',v:1,name:(document.title||'molWhiz').replace('molWhiz - ',''),mol:{atoms:MOL.atoms,bonds:MOL.bonds,_dna:!!MOL._dna,ss},cfg:snapCfg()}; }
+function saveScene(){ dl(((document.title||'scene').replace('molWhiz - ','').replace(/[^\w]+/g,'_')||'scene')+'.mwz', JSON.stringify(currentScene()), 'application/json'); }
 function saveProject(){ dl('molwhiz.mwzproj', JSON.stringify({molwhiz:'mwzproj',v:1,active:0,scenes:[currentScene()]}), 'application/json'); }
 function loadProject(p){ const s=(p&&p.scenes)||[]; if(!s.length){ $('status').textContent='empty .mwzproj'; return; } molProject=p; loadPreset(s[p.active||0]); }
 function loadPreset(obj){ const m=obj&&obj.mol; if(m&&m.atoms){ const ss=m.ss?{helix:new Set(m.ss.helix),sheet:new Set(m.ss.sheet)}:null; MOL={atoms:m.atoms,bonds:m.bonds||[],_dna:m._dna,ss}; isDNA=!!m._dna;
-    molR=Math.max(5,...m.atoms.map(a=>Math.hypot(a.x,a.y,a.z))); if(obj.name) document.title='molWhiz — '+obj.name; }
+    molR=Math.max(5,...m.atoms.map(a=>Math.hypot(a.x,a.y,a.z))); if(obj.name) document.title='molWhiz - '+obj.name; }
   if(obj.cfg) applyCfg(obj.cfg); applyLights(); rebuild(); if($('clipOn').checked) updateClip();
   if(obj.cfg&&obj.cfg.cam){ camera.position.fromArray(obj.cfg.cam.p); controls.target.fromArray(obj.cfg.cam.t); controls.update(); } }
 function molToMol2(){ const A=MOL.atoms, B=MOL.bonds; let s='@<TRIPOS>MOLECULE\nmolWhiz\n'+A.length+' '+B.length+' 0 0 0\nSMALL\nNO_CHARGES\n\n@<TRIPOS>ATOM\n';
@@ -1592,7 +1592,7 @@ function molToMol2(){ const A=MOL.atoms, B=MOL.bonds; let s='@<TRIPOS>MOLECULE\n
   s+='@<TRIPOS>BOND\n'; B.forEach((b,i)=>{ s+=`${i+1} ${b[0]+1} ${b[1]+1} 1\n`; }); return s; }
 // self-contained interactive viewer (three from CDN import-map; molecule + colours embedded)
 function exportHTML(){ const A=MOL.atoms.map(a=>({e:(a.el||'C').replace('BASE_',''),x:+a.x.toFixed(3),y:+a.y.toFixed(3),z:+a.z.toFixed(3),c:atomColor(a)}));
-  const B=MOL.bonds.map(b=>[b[0],b[1]]); const bg=$('bg').value, title=(document.title||'molWhiz').replace('molWhiz — ','');
+  const B=MOL.bonds.map(b=>[b[0],b[1]]); const bg=$('bg').value, title=(document.title||'molWhiz').replace('molWhiz - ','');
   const H=`<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>molWhiz · ${title}</title>
 <style>html,body{margin:0;height:100%;background:${bg};overflow:hidden;font-family:system-ui}#c{width:100vw;height:100vh;display:block}#t{position:fixed;left:10px;bottom:8px;color:#9fb3c8;font-size:12px}</style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}<\/script></head>
@@ -1667,7 +1667,7 @@ function exportFigSVG(){ const L=layoutFig(2); let s=`<svg xmlns="http://www.w3.
     if(c.lab) s+=`<rect x="${c.x}" y="${c.y}" width="${1.7*L.lblFs}" height="${1.5*L.lblFs}" fill="rgba(0,0,0,0.55)"/><text x="${c.x+0.4*L.lblFs}" y="${c.y+1.15*L.lblFs}" font-family="system-ui" font-weight="700" font-size="${L.lblFs}" fill="#fff">${c.lab}</text>`;
     if(c.cap) s+=`<text x="${c.x+c.w/2}" y="${c.y+c.h+L.capH*0.62}" text-anchor="middle" font-family="system-ui" font-size="${L.capFs}" fill="#222">${_escX(c.cap)}</text>`; }
   s+='</svg>'; dl('figure.svg', s, 'image/svg+xml'); }
-function exportFigPDF(){ if(!window.jspdf){ $('status').textContent='PDF library not loaded (offline?) — use PNG/SVG'; return; }
+function exportFigPDF(){ if(!window.jspdf){ $('status').textContent='PDF library not loaded (offline?) - use PNG/SVG'; return; }
   const L=layoutFig(1), k=0.75, {jsPDF}=window.jspdf, pdf=new jsPDF({orientation:L.W>=L.H?'l':'p',unit:'pt',format:[L.W*k,L.H*k]}), bg=_hexRgb($('figBg').value);
   pdf.setFillColor(bg[0],bg[1],bg[2]); pdf.rect(0,0,L.W*k,L.H*k,'F'); pdf.setFont('helvetica','bold');
   if(L.title){ pdf.setTextColor(17,17,17); pdf.setFontSize(L.titleFs*k); pdf.text(L.title,L.pad*k,(L.pad+L.titleH*0.6)*k); }
@@ -1682,7 +1682,7 @@ addEventListener('dragover',e=>e.preventDefault());
 addEventListener('dragleave',()=>{dc--;if(dc<=0)dz.classList.remove('on');});
 addEventListener('drop',e=>{e.preventDefault();dc=0;dz.classList.remove('on'); const f=e.dataTransfer.files[0]; if(f) readFile(f); });
 
-// collapsible sidebar sections — start collapsed; click a header to expand/collapse
+// collapsible sidebar sections - start collapsed; click a header to expand/collapse
 document.querySelectorAll('#sidebar .grp, #sidebarR .grp').forEach(g=>g.classList.add('collapsed'));
 document.addEventListener('click',e=>{ const lbl=e.target.closest('.grp>.lbl'); if(lbl&&lbl.parentElement.classList.contains('grp')) lbl.parentElement.classList.toggle('collapsed'); });
 loadMol(EX.caffeine(),'caffeine'); $('example').value='ex:caffeine';
